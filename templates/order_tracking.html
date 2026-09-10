@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Order Tracking - Shiprocket Delhivery - Boisar Shop - E-Commerce 0 to 1Cr</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white">
+<nav class="p-4 border-b border-zinc-800 flex justify-between"><h1 class="font-bold">📦 Order Tracking - Shiprocket Delhivery BlueDart - Boisar Shop - E-Commerce 0 to 1Cr - Full Stack Skill</h1><a href="/" class="bg-zinc-800 px-3 py-1 rounded text-xs">Home 🛒</a></nav>
+<div class="max-w-4xl mx-auto p-6 space-y-6">
+<div id="orderInfo" class="bg-zinc-900 border rounded-xl p-4"></div>
+<div id="timeline" class="space-y-3"></div>
+<div id="items" class="bg-zinc-900 border rounded-xl p-4"></div>
+</div>
+<script>
+const orderId = window.location.pathname.split('/')[2];
+
+async function loadTracking(){
+ const res = await fetch(`/api/orders/${orderId}/tracking/`); const data = await res.json();
+ if(data.order_id){
+  document.getElementById('orderInfo').innerHTML = `
+   <div class="flex justify-between"><span class="font-bold text-lg">Order ${data.order_number} - Status ${data.status} - Total ₹${data.total_amount} - Commission 10% ₹${data.commission_10_percent} - Seller 90% ₹${data.seller_amount_90_percent} - Boisar Shop - E-Commerce - MRR</span><span class="bg-purple-600 px-3 py-1 rounded text-xs">Tracking ID ${data.tracking_id} - Courier ${data.courier.substring(0,30)}... - Expected ${new Date(data.expected_delivery).toLocaleDateString()} - Boisar Shop</span></div>
+   <div class="mt-2 text-xs">${data.message.substring(0,200)}... - Boisar Shop - Order Tracking - Shiprocket Delhivery Mock - Full Stack Skill</div>
+  `;
+  document.getElementById('timeline').innerHTML = data.timeline.map((t,i)=>`
+   <div class="flex gap-4"><div class="w-12 text-center"><div class="w-8 h-8 rounded-full ${t.is_completed?'bg-green-600':'bg-zinc-800'} flex items-center justify-center font-bold">${t.is_completed?'✓':i+1}</div>${i < data.timeline.length-1? '<div class="w-0.5 h-12 bg-zinc-800 mx-auto mt-1"></div>' : ''}</div><div class="flex-1 bg-zinc-900 border ${t.is_current?'border-purple-600 bg-purple-900/10':t.is_completed?'border-green-600/50':'border-zinc-800'} rounded-xl p-4"><div class="flex justify-between"><span class="font-bold">${t.title} - ${t.status} - ${t.is_completed?'Completed ✓':'Pending - Boisar Shop'} - ${t.is_current?'Current 🔴':''}</span><span class="text-xs bg-black px-2 py-1 rounded">${t.at? new Date(t.at).toLocaleString() : 'Pending - Boisar Shop - Order Tracking - Shiprocket Delhivery'}</span></div><div class="mt-2 text-xs">${t.description}</div></div></div>
+  `).join('');
+  document.getElementById('items').innerHTML = `<h3 class="font-bold">📦 Items - ${data.items.length} - Boisar Shop - E-Commerce - 0 to 1Cr</h3><div class="mt-3 space-y-2 text-xs">${data.items.map(it=>`<div class="bg-black p-2 rounded flex justify-between"><span>${it.product} - Seller ${it.seller} - Qty ${it.quantity} - Price ₹${it.price}</span><span>Total ₹${it.total} - Boisar Shop - 10% Commission MRR</span></div>`).join('')}</div>`;
+ }else{
+  document.getElementById('orderInfo').innerHTML = `<div class="text-red-400">${data.message} - Boisar Shop - Order Tracking - 404 - Boisar Palghar - E-Commerce - 0 to 1Cr - Full Stack Skill</div>`;
+ }
+}
+
+loadTracking();
+</script>
+</body>
+</html>

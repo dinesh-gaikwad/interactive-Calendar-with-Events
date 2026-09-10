@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Product Detail - Reviews 5★ - Boisar Shop - E-Commerce 0 to 1Cr</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white">
+<nav class="p-4 border-b border-zinc-800 flex justify-between"><h1 class="font-bold">📦 Product Detail - Reviews 5★ - Coupons - Tracking - Boisar Shop - E-Commerce 0 to 1Cr - Full Stack Skill</h1><a href="/" class="bg-zinc-800 px-3 py-1 rounded text-xs">Home 🛒</a></nav>
+<div class="max-w-7xl mx-auto p-6 grid grid-cols-3 gap-6">
+<div class="col-span-2 space-y-4">
+<div id="productDetail" class="bg-zinc-900 border rounded-xl p-6"></div>
+<div class="bg-zinc-900 border rounded-xl p-4"><h3 class="font-bold">⭐ Reviews 5★ - Boisar Shop - E-Commerce - Verified Purchase</h3><div id="reviews" class="mt-3 space-y-2 text-xs max-h-[400px] overflow-y-auto"></div><div class="mt-4 border-t border-zinc-800 pt-4"><h4 class="font-bold">Write a Review - 5★ - Boisar Shop - Verified Purchase</h4><div class="mt-2 flex gap-2"><select id="rating" class="bg-black border p-2 rounded text-xs"><option value="5">5★ Excellent - Boisar Shop - Best Seller</option><option value="4">4★ Good - Boisar Shop</option><option value="3">3★ Average - Boisar Shop</option><option value="2">2★ Poor - Boisar Shop</option><option value="1">1★ Bad - Boisar Shop</option></select><input id="reviewTitle" class="flex-1 bg-black border p-2 rounded text-xs" placeholder="Title - Eg: Best DSA Book 500Q - Boisar Palghar - Best Seller - 5★"><button onclick="createReview()" class="bg-white text-black px-4 py-2 rounded font-bold text-xs">Submit Review - Boisar Shop - 5★</button></div><textarea id="reviewComment" class="w-full mt-2 bg-black border p-2 rounded text-xs" rows="3" placeholder="Comment - Eg: Best DSA Book for FAANG Prep - Array Binary Search Two Sum Linked List Stack Queue - O(n) O(log n) - Age 18-21 College L3 ₹2L 10-25 LPA - Boisar Palghar - Best Seller - 5★ - Boisar Shop - E-Commerce"></textarea><div id="reviewResult" class="mt-2 text-xs"></div></div></div>
+</div>
+<div class="space-y-4">
+<div class="bg-zinc-900 border border-purple-600 rounded-xl p-4"><h3 class="font-bold">🛒 Buy - Add to Cart - Boisar Shop - 10% Commission MRR</h3><div id="buyBox" class="mt-3 space-y-3"></div></div>
+<div class="bg-zinc-900 border rounded-xl p-4"><h3 class="font-bold">📊 Product Analytics - Boisar Shop - Best Seller - MRR</h3><div id="analytics" class="mt-2 text-xs"></div></div>
+</div>
+</div>
+<script>
+const slug = window.location.pathname.split('/')[2];
+
+async function loadProduct(){
+ const res = await fetch(`/api/products/${slug}/`); const data = await res.json();
+ if(data.id){
+  document.getElementById('productDetail').innerHTML = `
+   <div class="flex gap-6"><div class="w-1/2 bg-black rounded h-[300px] flex items-center justify-center text-xs">📦 ${data.name} - ${data.category} - ₹${data.price} (₹${data.original_price} ${data.discount_percent}% off) - Stock ${data.stock} - Sold ${data.sold_count} - Rating ${data.rating}★ - Seller ${data.seller} - ${data.is_best_seller?'Best Seller 🏆':''} ${data.is_boisar_special?'Boisar Special 🌟':''} ${data.is_featured?'Featured ⭐':''} - Commission ${data.commission_percent}% - Boisar Shop - 10% Commission MRR - E-Commerce - Full Stack Skill</div>
+   <div class="w-1/2"><div class="font-bold text-xl">${data.name} - ₹${data.price} <span class="text-zinc-500 line-through text-sm">₹${data.original_price}</span> <span class="bg-green-900 text-green-400 px-2 py-1 rounded text-xs">${data.discount_percent}% off</span> - ${data.is_best_seller?'Best Seller 🏆 - DSA Book 500Q ₹1000 Best Seller MERN Book 5 Projects ₹1500':''}</div><div class="mt-2 text-sm">${data.description}</div><div class="mt-3 text-xs"><div>Category ${data.category} - Stock ${data.stock} - Sold ${data.sold_count} - Rating ${data.rating}★ - Reviews ${data.total_reviews} - Seller ${data.seller} - Commission ${data.commission_percent}% - Boisar Shop - 10% Commission MRR - E-Commerce - Full Stack Skill</div><div class="mt-2">Specifications: ${JSON.stringify(data.specifications).substring(0,100)}... - Images: ${data.images.length} - Variants: ${data.variants.length} - Boisar Shop - E-Commerce - 100 Products Books Kits Laptop Merch Bundle ₹9999 Best Seller</div></div></div>
+   </div>
+  `;
+  document.getElementById('buyBox').innerHTML = `
+   <div class="text-2xl font-bold">₹${data.price} <span class="text-sm line-through text-zinc-500">₹${data.original_price}</span> <span class="bg-green-900 text-green-400 px-2 py-1 rounded text-xs">${data.discount_percent}% off</span> - Boisar Shop - 10% Commission MRR</div>
+   <div class="text-xs">Stock ${data.stock} - Sold ${data.sold_count} - Rating ${data.rating}★ - ${data.total_reviews} Reviews - Seller ${data.seller} - Commission ${data.commission_percent}% Platform MRR - Seller Earn ${100-data.commission_percent}% - Boisar Shop - E-Commerce - Full Stack Skill</div>
+   <div class="flex gap-2"><input id="qty" type="number" value="1" min="1" max="${data.stock}" class="w-20 bg-black border p-2 rounded text-xs"><button onclick="addToCart('${data.id}')" class="flex-1 bg-white text-black p-2 rounded font-bold text-xs">Add to Cart 🛒 - ₹${data.price} - Boisar Shop - 10% Commission MRR</button></div>
+   <div class="flex gap-2"><button onclick="addToWishlist('${data.id}')" class="flex-1 bg-zinc-800 p-2 rounded text-xs">Wishlist ❤️ - Boisar Shop - E-Commerce - Full Stack Skill</button><a href="/checkout/" class="flex-1 bg-purple-600 p-2 rounded font-bold text-xs text-center">Buy Now - Checkout 💳 - Razorpay - Boisar Shop - 10% Commission MRR - MRR ₹3.39L</a></div>
+   <div class="text-xs mt-2">Seller ${data.seller} - Earn 90% ₹${Math.round(data.price*0.9)} - Platform Commission 10% ₹${Math.round(data.price*0.1)} - Boisar Shop - Seller Dashboard - 0 to 1Cr - MRR - 90% Seller 10% Platform</div>
+  `;
+  document.getElementById('analytics').innerHTML = `Product Analytics - ${data.name.substring(0,30)}... - Price ₹${data.price} - Original ₹${data.original_price} - Discount ${data.discount_percent}% - Stock ${data.stock} - Sold ${data.sold_count} - Rating ${data.rating}★ - Reviews ${data.total_reviews} - Seller ${data.seller} - Commission ${data.commission_percent}% - Is Featured ${data.is_featured} - Is Best Seller ${data.is_best_seller} - Is Boisar Special ${data.is_boisar_special} - Category ${data.category} - Boisar Shop - E-Commerce - MRR - Full Stack Skill - Chat 2/20 - Product Detail - Reviews 5★ - Boisar Shop`;
+  loadReviews(data.id);
+ }else{
+  document.getElementById('productDetail').innerHTML = `<div class="text-red-400">${data.message} - Boisar Shop - Product Detail - 404 - Boisar Palghar - E-Commerce - 0 to 1Cr - Full Stack Skill</div>`;
+ }
+}
+
+async function loadReviews(productId){
+ const res = await fetch(`/api/reviews/product/${productId}/`); const data = await res.json();
+ document.getElementById('reviews').innerHTML = `
+  <div class="flex justify-between"><span class="font-bold">Avg ${data.avg_rating}★ - Total ${data.total_reviews} Reviews - Distribution ${JSON.stringify(data.rating_distribution).substring(0,80)}... - Boisar Shop - 5★ Reviews</span><span class="bg-black px-2 py-1 rounded">Product ${data.product_name.substring(0,20)}... - Boisar Shop - E-Commerce - Reviews</span></div>
+  <div class="mt-3 space-y-2">${data.reviews.map(r=>`<div class="bg-black border rounded p-2"><div class="flex justify-between"><span class="font-bold">${r.user} - ${r.rating}★ - ${r.title.substring(0,30)}... - Verified ${r.is_verified_purchase} - Helpful ${r.helpful_count} - ${r.created_at.substring(0,10)}</span><button onclick="helpfulReview('${r.id}')" class="bg-zinc-800 px-2 py-1 rounded text-xs">Helpful 👍 ${r.helpful_count} - Boisar Shop</button></div><div class="mt-1">${r.comment.substring(0,100)}... - Boisar Shop - E-Commerce - 5★ Reviews - Verified Purchase - Boisar Special</div></div>`).join('') || '<div class="text-zinc-500">No reviews yet - Be first to review - 5★ - Boisar Shop - E-Commerce - Verified Purchase - Boisar Special - 10% Commission MRR - Full Stack Skill - Chat 2/20 - Reviews - Boisar Shop'}</div>
+ `;
+}
+
+async function createReview(){
+ const productIdRes = await fetch(`/api/products/${slug}/`); const productData = await productIdRes.json(); const productId = productData.id;
+ const rating = document.getElementById('rating').value; const title = document.getElementById('reviewTitle').value; const comment = document.getElementById('reviewComment').value;
+ if(!title ||!comment){ alert('Title and comment required - Boisar Shop - Reviews - 5★ - Verified Purchase - Boisar Special'); return; }
+ const res = await fetch('/api/reviews/create/', {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken': getCookie('csrftoken')}, body: JSON.stringify({product_id: productId, rating, title, comment})}); const data = await res.json();
+ document.getElementById('reviewResult').innerHTML = `<div class="${data.success?'text-green-400':'text-red-400'}">${data.message}</div>`;
+ if(data.success){ loadReviews(productId); }
+}
+
+async function addToCart(id){ const qty = document.getElementById('qty')?.value || 1; const res = await fetch('/api/cart/add/', {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken': getCookie('csrftoken')}, body: JSON.stringify({product_id: id, quantity: parseInt(qty)})}); const data = await res.json(); alert(data.message); }
+async function addToWishlist(id){ const res = await fetch('/api/cart/wishlist/', {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken': getCookie('csrftoken')}, body: JSON.stringify({product_id: id})}); const data = await res.json(); alert(data.message); }
+async function helpfulReview(id){ const res = await fetch(`/api/reviews/${id}/helpful/`, {method:'POST', headers:{'X-CSRFToken': getCookie('csrftoken')}}); const data = await res.json(); alert(data.message); const productIdRes = await fetch(`/api/products/${slug}/`); const productData = await productIdRes.json(); loadReviews(productData.id); }
+function getCookie(name){ let cookieValue = null; if(document.cookie && document.cookie!==''){ const cookies = document.cookie.split(';'); for(let i=0;i<cookies.length;i++){ const cookie = cookies[i].trim(); if(cookie.substring(0, name.length+1)===(name+'=')){ cookieValue = decodeURIComponent(cookie.substring(name.length+1)); break; } } } return cookieValue; }
+
+loadProduct();
+</script>
+</body>
+</html>

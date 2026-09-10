@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bharat Shop - E-Commerce 0 to 1Cr - Boisar Palghar - Full Stack Skill</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white">
+<nav class="p-4 border-b border-zinc-800 flex justify-between sticky top-0 bg-black z-50">
+<h1 class="font-bold">🛒 Bharat Shop - E-Commerce 0 to 1Cr - Boisar Palghar - Full Stack - MRR ₹3.39L Profit ₹3.36L/mo Render $31/mo | 1M GKE $2000/mo Profit ₹21.44L/mo</h1>
+<div class="flex gap-2 text-xs">
+<a href="/cart/" class="bg-white text-black px-3 py-1 rounded font-bold">Cart 🛒</a>
+<a href="/seller/dashboard/" class="bg-purple-600 px-3 py-1 rounded">Seller Dashboard 💼</a>
+<a href="/health/" class="bg-green-900 border border-green-600 px-3 py-1 rounded">Health ✅</a>
+</div>
+</nav>
+
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+<div class="grid grid-cols-4 gap-3 text-xs" id="stats"></div>
+
+<div class="flex gap-2">
+<input id="search" class="flex-1 bg-zinc-900 border border-zinc-800 p-3 rounded" placeholder="Search - Eg: DSA Book 500Q ₹1000 Best Seller MERN Book 5 Projects ₹1500 Laptop ₹50000 Bundle ₹9999 Best Seller - Boisar Shop - 10% Commission" onkeypress="if(event.key==='Enter') loadProducts()">
+<select id="category" class="bg-zinc-900 border p-2 rounded text-xs" onchange="loadProducts()">
+<option value="">All Categories - Boisar Shop</option>
+<option value="books">Books - DSA MERN System Design - Best Seller - Boisar</option>
+<option value="electronics">Electronics - Laptop Mobile - Boisar MIDC</option>
+<option value="kits">Kits - Arduino Raspberry Pi - Boisar MIDC - 10% Commission</option>
+<option value="courses_bundle">Courses Bundle - Lifetime ₹9999 Best Seller 80% OFF - Boisar Special</option>
+<option value="fashion">Fashion - T-Shirt Hoodie - Boisar Palghar</option>
+<option value="merch">Merch - Bharat Shiksha Merch - Boisar Legacy</option>
+</select>
+<button onclick="loadProducts()" class="bg-white text-black px-6 py-3 rounded font-bold text-xs">Search - Boisar Shop - 10% Commission MRR</button>
+</div>
+
+<div id="featured" class="grid grid-cols-5 gap-3"></div>
+<div id="products" class="grid grid-cols-4 gap-4"></div>
+</div>
+
+<script>
+async function loadStats(){
+ const res = await fetch('/health/'); const data = await res.json();
+ document.getElementById('stats').innerHTML = `
+  <div class="bg-zinc-900 border rounded-xl p-3 text-center"><div class="font-bold">Health - Boisar Shop - 1M Users Ready</div><div class="mt-1">${data.status} - ${data.files} Files ${data.lines} Lines - ${data.progress.substring(0,60)}...</div></div>
+  <div class="bg-zinc-900 border rounded-xl p-3 text-center"><div class="font-bold">MRR Model - Commission 10% - Boisar Shop</div><div class="mt-1">${data.mrr_model.commission.substring(0,80)}...</div></div>
+  <div class="bg-zinc-900 border rounded-xl p-3 text-center"><div class="font-bold">Bundle ₹9999 Best Seller - 80% OFF - Boisar Special</div><div class="mt-1">${data.mrr_model.bundle.substring(0,80)}... - Total 1000 Users ${data.mrr_model.total_1000_users.substring(0,60)}...</div></div>
+  <div class="bg-yellow-900/20 border border-yellow-600 rounded-xl p-3 text-center"><div class="font-bold">Scale 50k Paying - MRR ~ ₹50Cr/mo - Boisar Legacy</div><div class="mt-1">${data.mrr_model.scale_50k_paying.substring(0,100)}... - Scaling ${data.scaling.substring(0,80)}...</div></div>
+ `;
+}
+
+async function loadFeatured(){
+ const res = await fetch('/api/products/featured/'); const data = await res.json();
+ document.getElementById('featured').innerHTML = data.products.map(p=>`
+  <div class="bg-zinc-900 border border-purple-600 rounded-xl p-3 cursor-pointer" onclick="viewProduct('${p.slug||p.id}')">
+   <div class="font-bold text-xs">⭐ Featured - ${p.name.substring(0,30)}... - ₹${p.price} - Rating ${p.rating} - Sold ${p.sold_count} - Boisar Special</div>
+  </div>
+ `).join('') || '<div class="text-zinc-500 text-xs col-span-5">No featured yet - Add is_featured=true - Boisar Shop - E-Commerce - 0 to 1Cr</div>';
+}
+
+async function loadProducts(){
+ const search = document.getElementById('search').value; const category = document.getElementById('category').value;
+ const res = await fetch(`/api/products/?search=${encodeURIComponent(search)}&category=${category}`); const data = await res.json();
+ document.getElementById('products').innerHTML = data.products.map(p=>`
+  <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 hover:border-purple-600 cursor-pointer">
+   <div class="bg-black rounded h-[120px] flex items-center justify-center text-xs">📦 ${p.name.substring(0,30)}... - ${p.category} - ₹${p.price} (₹${p.original_price} ${p.discount_percent}% off) - Stock ${p.stock} - Sold ${p.sold_count} - Rating ${p.rating} - Seller ${p.seller} - ${p.is_best_seller?'Best Seller 🏆':''} ${p.is_boisar_special?'Boisar Special 🌟':''} - 10% Commission MRR</div>
+   <div class="mt-3"><div class="font-bold text-sm">${p.name.substring(0,40)}... - ₹${p.price} <span class="text-zinc-500 line-through">₹${p.original_price}</span> <span class="bg-green-900 text-green-400 px-1 rounded text-xs">${p.discount_percent}% off</span></div><div class="mt-1 text-xs text-zinc-400">${p.category} - Stock ${p.stock} - Sold ${p.sold_count} - Rating ${p.rating} - Seller ${p.seller} - Commission ${p.commission_percent}% - Boisar Shop</div></div>
+   <div class="mt-3 flex gap-2">
+    <button onclick="addToCart('${p.id}')" class="flex-1 bg-white text-black px-3 py-2 rounded font-bold text-xs">Add to Cart 🛒 - ₹${p.price} - Boisar - 10% Commission</button>
+    <button onclick="viewProduct('${p.slug}')" class="bg-zinc-800 px-3 py-2 rounded text-xs">View 👁️ - Boisar</button>
+   </div>
+  </div>
+ `).join('') || '<div class="text-zinc-500 col-span-4">No products - Seed 100 Products - Books Kits Laptop Merch Bundle ₹9999 Best Seller - Boisar Shop - E-Commerce - 0 to 1Cr - Full Stack Skill</div>';
+}
+
+function viewProduct(slug){ window.location.href = `/product/${slug}/`; }
+
+async function addToCart(productId){
+ const res = await fetch('/api/cart/add/', {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken': getCookie('csrftoken')}, body: JSON.stringify({product_id: productId, quantity: 1})}); const data = await res.json();
+ alert(data.message);
+}
+
+function getCookie(name){ let cookieValue = null; if(document.cookie && document.cookie!==''){ const cookies = document.cookie.split(';'); for(let i=0;i<cookies.length;i++){ const cookie = cookies[i].trim(); if(cookie.substring(0, name.length+1)===(name+'=')){ cookieValue = decodeURIComponent(cookie.substring(name.length+1)); break; } } } return cookieValue; }
+
+loadStats(); loadFeatured(); loadProducts();
+</script>
+</body>
+</html>

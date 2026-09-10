@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Admin Full - MRR Dashboard ₹3.39L to ₹50Cr - Seller Analytics 90% Earn - Product User Analytics - Boisar Shop - E-Commerce 0 to 1Cr</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white">
+<nav class="p-4 border-b border-zinc-800 flex justify-between sticky top-0 bg-black z-50"><h1 class="font-bold">👑 Admin Full - MRR Dashboard ₹3.39L to ₹50Cr - Seller Analytics 90% Earn - Product User Analytics - Boisar Shop - E-Commerce 0 to 1Cr - Full Stack Skill - GKE Deployment Monitoring</h1><div class="flex gap-2 text-xs"><a href="/admin-mrr/" class="bg-yellow-900 border border-yellow-600 px-3 py-1 rounded">MRR Dashboard 💰</a><a href="/seller/dashboard/" class="bg-purple-600 px-3 py-1 rounded">Seller Dashboard 💼</a><a href="/" class="bg-zinc-800 px-3 py-1 rounded">Home 🛒</a></div></nav>
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+<div id="adminStats" class="grid grid-cols-5 gap-3"></div>
+<div class="grid grid-cols-2 gap-6">
+<div id="salesChart" class="bg-zinc-900 border rounded-xl p-4"></div>
+<div id="productAnalytics" class="bg-zinc-900 border rounded-xl p-4"></div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div id="sellerAnalytics" class="bg-zinc-900 border rounded-xl p-4"></div>
+<div id="userAnalytics" class="bg-zinc-900 border rounded-xl p-4"></div>
+</div>
+</div>
+<script>
+async function loadAdmin(){
+ const adminRes = await fetch('/api/analytics/admin-full/'); const adminData = await adminRes.json();
+ document.getElementById('adminStats').innerHTML = `
+  <div class="bg-zinc-900 border rounded-xl p-3 text-center"><div class="font-bold text-xs">Total Users Products Orders Paid Revenue - Boisar Shop</div><div class="text-sm mt-1">Users ${adminData.total_users} - Products ${adminData.total_products} - Orders ${adminData.total_orders} - Paid ${adminData.paid_orders} - Revenue ₹${adminData.total_revenue} - Boisar Shop - E-Commerce</div></div>
+  <div class="bg-zinc-900 border rounded-xl p-3 text-center"><div class="font-bold text-xs">Commission 10% Seller 90% - Boisar Shop - MRR - 10% Commission MRR</div><div class="text-sm mt-1">Commission 10% ₹${adminData.total_commission_10_percent} - Seller 90% ₹${adminData.total_seller_earning_90_percent} - MRR ₹${adminData.mrr} - Boisar Shop - E-Commerce - MRR</div></div>
+  <div class="bg-zinc-900 border rounded-xl p-3 text-center"><div class="font-bold text-xs">Coupons Reviews Avg Rating - Boisar Shop - E-Commerce - 5★ Reviews</div><div class="text-sm mt-1">Coupons ${adminData.total_coupons} - Reviews ${adminData.total_reviews} - Avg ${adminData.avg_rating}★ - MRR ₹${adminData.mrr} - Boisar Shop - E-Commerce - Admin Panel Full</div></div>
+  <div class="bg-purple-900/20 border border-purple-600 rounded-xl p-3 text-center"><div class="font-bold text-xs">MRR - Boisar Shop - 10% Commission MRR - Bundle ₹9999 Best Seller</div><div class="text-sm mt-1">MRR ₹${adminData.mrr} - Revenue ₹${adminData.total_revenue} - Commission ₹${adminData.total_commission_10_percent} - Boisar Shop - MRR ₹3.39L Profit ₹3.36L/mo Render $31/mo | 1M GKE $2000/mo Profit ₹21.44L/mo - Boisar Legacy</div></div>
+  <div class="bg-yellow-900/20 border border-yellow-600 rounded-xl p-3 text-center"><div class="font-bold text-xs">Message - Boisar Shop - Admin Panel Full - MRR Dashboard</div><div class="text-xs mt-1">${adminData.message.substring(0,150)}... - Boisar Shop - Admin Panel Full - MRR Dashboard ₹3.39L to ₹50Cr - Seller Analytics 90% Earn - Product User Analytics - GKE Deployment - Monitoring - 0 to 1Cr - Full Stack Skill</div></div>
+ `;
+
+ const salesRes = await fetch('/api/analytics/sales/?days=7'); const salesData = await salesRes.json();
+ document.getElementById('salesChart').innerHTML = `<h3 class="font-bold">📈 Sales Analytics ${salesData.days} Days - Total Orders ${salesData.total_orders} Paid ${salesData.paid_orders} Revenue ₹${salesData.total_revenue} Commission 10% ₹${salesData.total_commission_10_percent} Seller 90% ₹${salesData.total_seller_earning_90_percent} Users ${salesData.total_users} Products ${salesData.total_products} Sellers ${salesData.total_sellers} AOV ₹${salesData.avg_order_value} Conversion ${salesData.conversion_rate}% - Boisar Shop - MRR</h3><div class="mt-3 space-y-1 text-xs max-h-[300px] overflow-y-auto">${salesData.trend.map(t=>`<div class="bg-black p-2 rounded flex justify-between"><span>${t.date} - Orders ${t.orders} - Revenue ₹${t.revenue} - Commission ₹${t.commission_10_percent} - Boisar Shop - Sales Analytics</span><span class="bg-purple-600 px-1 rounded">₹${t.revenue} - Boisar Shop - E-Commerce</span></div>`).join('')}</div>`;
+
+ const prodRes = await fetch('/api/analytics/products/'); const prodData = await prodRes.json();
+ document.getElementById('productAnalytics').innerHTML = `<h3 class="font-bold">📦 Product Analytics ${prodData.total_products} - Top Revenue ${prodData.top_by_revenue[0]?.name.substring(0,30)} Revenue ₹${prodData.top_by_revenue[0]?.revenue_generated} Commission ₹${prodData.top_by_revenue[0]?.commission_generated} - Top Conversion ${prodData.top_by_conversion[0]?.name.substring(0,30)} Conversion ${prodData.top_by_conversion[0]?.conversion_rate}% - Boisar Shop - Product Analytics</h3><div class="mt-3 space-y-1 text-xs max-h-[300px] overflow-y-auto">${prodData.products.slice(0,10).map(p=>`<div class="bg-black p-2 rounded"><div class="flex justify-between"><span class="font-bold">${p.name.substring(0,30)}... - ${p.category} - ₹${p.price} - Stock ${p.stock} - Sold ${p.sold_count} - Rating ${p.rating}★ - Seller ${p.seller}</span><span class="bg-purple-600 px-1 rounded">Views ${p.views} Cart ${p.cart_adds} Wishlist ${p.wishlist_adds} Purchases ${p.purchases} Conv ${p.conversion_rate}% Rev ₹${p.revenue_generated} Comm ₹${p.commission_generated} - Boisar Shop - Product Analytics</span></div></div>`).join('')}</div>`;
+
+ const sellerRes = await fetch('/api/analytics/sellers/'); const sellerData = await sellerRes.json();
+ document.getElementById('sellerAnalytics').innerHTML = `<h3 class="font-bold">💼 Seller Analytics ${sellerData.total_sellers} - Top Revenue Seller ${sellerData.top_by_revenue[0]?.username} Revenue ₹${sellerData.top_by_revenue[0]?.total_revenue} Earning 90% ₹${sellerData.top_by_revenue[0]?.total_earning_90_percent} - Top Rating Seller ${sellerData.top_by_rating[0]?.username} Rating ${sellerData.top_by_rating[0]?.avg_rating}★ Reviews ${sellerData.top_by_rating[0]?.total_reviews} - Boisar Shop - Seller Analytics - Earn 90%</h3><div class="mt-3 space-y-1 text-xs max-h-[300px] overflow-y-auto">${sellerData.sellers.slice(0,10).map(s=>`<div class="bg-black p-2 rounded flex justify-between"><span>${s.username} - Verified ${s.is_verified} - Products ${s.total_products} - Orders ${s.total_orders} - Revenue ₹${s.total_revenue} - Earning 90% ₹${s.total_earning_90_percent} - Commission Paid 10% ₹${s.total_commission_paid_10_percent} - Rating ${s.avg_rating}★ - Reviews ${s.total_reviews} - Boisar Shop - Seller Analytics - Earn 90% - 0 to 1Cr - MRR</span><span class="bg-green-900 px-1 rounded">90% ₹${s.total_earning_90_percent} - Boisar Shop - Seller - Earn 90%</span></div>`).join('')}</div>`;
+
+ const userRes = await fetch('/api/analytics/users/'); const userData = await userRes.json();
+ document.getElementById('userAnalytics').innerHTML = `<h3 class="font-bold">👥 User Analytics - Total Users ${userData.total_users} Premium ${userData.premium_users} Buyers ${userData.buyers} Sellers ${userData.sellers} - Total Orders ${userData.total_orders} Revenue ₹${userData.total_revenue} - Avg Orders Per User ${userData.avg_orders_per_user} Avg Spent Per User ₹${userData.avg_spent_per_user} - Conversion Premium ${userData.conversion_premium}% - Boisar Shop - User Analytics</h3><div class="mt-3 grid grid-cols-2 gap-3 text-xs"><div><div class="font-bold">City Distribution - Boisar Shop - ${userData.city_distribution.length} Cities - Boisar Palghar 401501</div><div class="mt-2 space-y-1">${userData.city_distribution.map(c=>`<div class="bg-black p-1 rounded">${c.city} - Count ${c.count} - Boisar Shop - City Distribution - E-Commerce - 0 to 1Cr</div>`).join('')}</div></div><div><div class="font-bold">Top Buyers - Boisar Shop - ${userData.top_buyers.length} - Boisar Palghar - E-Commerce - 0 to 1Cr</div><div class="mt-2 space-y-1">${userData.top_buyers.map(b=>`<div class="bg-black p-1 rounded">${b.username} - Orders ${b.total_orders} - Spent ₹${b.total_spent} - City ${b.city} - Boisar Shop - Top Buyer - E-Commerce - 0 to 1Cr - Full Stack Skill</div>`).join('')}</div></div></div>`;
+}
+loadAdmin();
+</script>
+</body>
+</html>

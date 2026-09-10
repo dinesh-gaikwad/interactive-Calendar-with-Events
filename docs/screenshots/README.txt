@@ -1,1 +1,0 @@
-Place actual UI screenshots here after running the project. Suggested names: 01-dashboard.png, 02-month-view.png, 03-event-create.png, 04-event-edit.png, 05-event-delete.png, 06-api.png, 07-mobile.png, 08-render.png.

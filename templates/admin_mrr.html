@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>MRR Dashboard ₹3.39L to ₹50Cr - Boisar Shop - E-Commerce 0 to 1Cr - Full Stack Skill</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white">
+<nav class="p-4 border-b border-zinc-800 flex justify-between"><h1 class="font-bold">💰 MRR Dashboard ₹3.39L to ₹50Cr - Boisar Shop - E-Commerce 0 to 1Cr - 10% Commission MRR + Premium ₹199 Lifetime + Bundle ₹9999 Best Seller 80% OFF - Boisar Palghar Legacy - 1Cr Guru Meet</h1><div class="flex gap-2 text-xs"><a href="/admin-full/" class="bg-purple-600 px-3 py-1 rounded">Admin Full 👑</a><a href="/" class="bg-zinc-800 px-3 py-1 rounded">Home 🛒</a></div></nav>
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+<div id="currentMRR" class="grid grid-cols-4 gap-4"></div>
+<div id="projections" class="grid grid-cols-1 gap-3"></div>
+<div id="roadmap" class="bg-zinc-900 border rounded-xl p-4"></div>
+</div>
+<script>
+async function loadMRR(){
+ const res = await fetch('/api/analytics/mrr-dashboard/'); const data = await res.json();
+ const c = data.current;
+ document.getElementById('currentMRR').innerHTML = `
+  <div class="bg-zinc-900 border rounded-xl p-4 text-center"><div class="font-bold text-xs">Total Users Premium Sellers Products Orders Paid Revenue - Boisar Shop</div><div class="text-sm mt-1">Users ${c.total_users} - Premium ${c.premium_users} - Sellers ${c.sellers} Verified ${c.verified_sellers} - Products ${c.total_products} - Orders ${c.total_orders} - Paid ${c.paid_orders} - Revenue ₹${c.total_revenue} - Boisar Shop - E-Commerce - 0 to 1Cr - Full Stack Skill</div></div>
+  <div class="bg-zinc-900 border rounded-xl p-4 text-center"><div class="font-bold text-xs">Commission 10% Seller 90% Bundle Orders MRR - Boisar Shop - 10% Commission MRR</div><div class="text-sm mt-1">Commission 10% ₹${c.total_commission_10_percent} - Seller 90% ₹${c.total_seller_earning_90_percent} - Bundle Orders ${c.bundle_orders} - Bundle MRR ₹${c.bundle_mrr} - Premium MRR ₹${c.premium_mrr} - Shopping MRR ₹${c.shopping_mrr} - Total MRR ₹${c.total_mrr} - Boisar Shop - E-Commerce - MRR - Full Stack Skill</div></div>
+  <div class="bg-purple-900/20 border border-purple-600 rounded-xl p-4 text-center"><div class="font-bold text-xs">Total MRR Profit Profit% Conversion Paid - Boisar Shop - MRR ₹3.39L Profit ₹3.36L/mo Render $31/mo | 1M GKE $2000/mo Profit ₹21.44L/mo</div><div class="text-sm mt-1">MRR ₹${c.total_mrr} - Cost ₹${c.cost} - Profit ₹${c.profit}/mo - Profit ${c.profit_percent}% - Conversion Paid ${c.conversion_paid}% - Boisar Shop - MRR ₹3,39,000 Profit ₹3,36,427/mo Render $31/mo 1M $2000/mo GKE Profit ₹21,44,000/mo - Boisar Legacy - MRR to ₹50Cr Roadmap</div></div>
+  <div class="bg-yellow-900/20 border border-yellow-600 rounded-xl p-4 text-center"><div class="font-bold text-xs">Message - Boisar Shop - MRR Dashboard ₹3.39L to ₹50Cr - Boisar Palghar Legacy - 1Cr Guru Meet</div><div class="text-xs mt-1">${data.message.substring(0,250)}... - Boisar Shop - MRR Dashboard ₹3.39L to ₹50Cr - Seller Analytics 90% Earn - Product User Analytics - GKE Deployment - Monitoring - 0 to 1Cr - Full Stack Skill - Chat 3/20 - 15% Done</div></div>
+ `;
+ document.getElementById('projections').innerHTML = data.projections.map(p=>`
+  <div class="bg-zinc-900 border ${p.users>=50000?'border-yellow-600 bg-yellow-900/10':p.users>=100000?'border-purple-600 bg-purple-900/10':'border-zinc-800'} rounded-xl p-4">
+   <div class="flex justify-between"><span class="font-bold text-sm">${p.users} Users - ${p.paying_percent}% Paying ${p.paying_users} - Avg Order ₹${p.avg_order} - Orders/User/Month ${p.orders_per_user_per_month} - Monthly Orders ${p.monthly_orders} - Avg Commission/Order ₹${p.avg_commission_per_order} - Shopping MRR ₹${p.shopping_mrr} - Premium MRR ₹${p.premium_mrr} - Bundle MRR ₹${p.bundle_mrr} - Total MRR ₹${p.total_mrr} - Cost ₹${p.cost} - Profit ₹${p.profit}/mo - ${p.model.substring(0,100)}...</span><span class="${p.profit>=50000000?'bg-yellow-600':p.profit>=30000000?'bg-purple-600':'bg-zinc-800'} px-3 py-1 rounded font-bold text-xs">Profit ₹${p.profit}/mo ~ ₹${Math.round(p.profit/10000000)} Cr/mo</span></div>
+   <div class="mt-2 text-xs">${p.model} - Boisar Shop - E-Commerce - MRR to ₹50Cr Roadmap - ${p.users} Users - Paying ${p.paying_users} - Avg Order ₹${p.avg_order} - Monthly Orders ${p.monthly_orders} - Shopping MRR ₹${p.shopping_mrr} - Premium MRR ₹${p.premium_mrr} - Bundle MRR ₹${p.bundle_mrr} - Total MRR ₹${p.total_mrr} - Cost ₹${p.cost} - Profit ₹${p.profit}/mo - Boisar Legacy - 0 to 1Cr Package - MRR to ₹50Cr Roadmap</div>
+  </div>
+ `).join('');
+ document.getElementById('roadmap').innerHTML = `<h3 class="font-bold">🗺️ Roadmap to ₹50 Cr - 5 Stages - Boisar Palghar Legacy - 1Cr Guru Meet - Teach Earn 1Cr Guru L7 100% - Boisar Legacy - MRR to ₹50 Cr Roadmap - Boisar Shop - E-Commerce 0 to 1Cr</h3><div class="mt-4 space-y-3 text-xs">${Object.entries(data.roadmap_to_50Cr).map(([k,v])=>`<div class="bg-black border rounded p-3"><span class="font-bold bg-purple-600 px-2 py-1 rounded">${k}</span><span class="ml-2">${v}</span></div>`).join('')}</div>`;
+}
+loadMRR();
+</script>
+</body>
+</html>

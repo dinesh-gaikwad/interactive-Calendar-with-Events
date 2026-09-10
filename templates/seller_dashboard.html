@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Seller Dashboard - Earn 90% - 10% Commission Platform - Boisar Shop - E-Commerce 0 to 1Cr</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-black text-white">
+<nav class="p-4 border-b border-zinc-800 flex justify-between"><h1 class="font-bold">💼 Seller Dashboard - Earn 90% - 10% Commission Platform MRR - Boisar Shop - E-Commerce 0 to 1Cr - Full Stack Skill - Seller Analytics</h1><div class="flex gap-2 text-xs"><a href="/admin-mrr/" class="bg-yellow-900 border border-yellow-600 px-3 py-1 rounded">MRR Dashboard 💰</a><a href="/" class="bg-zinc-800 px-3 py-1 rounded">Home 🛒</a></div></nav>
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+<div id="sellerStats" class="grid grid-cols-4 gap-4"></div>
+<div class="grid grid-cols-2 gap-6">
+<div id="myProducts" class="bg-zinc-900 border rounded-xl p-4"></div>
+<div id="sellerOrders" class="bg-zinc-900 border rounded-xl p-4"></div>
+</div>
+<div id="sellerAnalytics" class="bg-zinc-900 border rounded-xl p-4"></div>
+</div>
+<script>
+async function loadSeller(){
+ const dashRes = await fetch('/api/sellers/dashboard/'); const dashData = await dashRes.json();
+ document.getElementById('sellerStats').innerHTML = `
+  <div class="bg-zinc-900 border rounded-xl p-4 text-center"><div class="font-bold text-xs">Seller Verified - Boisar Shop - Seller - Earn 90%</div><div class="text-sm mt-1">Seller ${dashData.seller} - Verified ${dashData.is_verified_seller} - Boisar Shop - Seller - Earn 90% - 10% Commission Platform - E-Commerce - 0 to 1Cr</div></div>
+  <div class="bg-zinc-900 border rounded-xl p-4 text-center"><div class="font-bold text-xs">Total Products Stock Sold - Boisar Shop - Seller Analytics</div><div class="text-sm mt-1">Products ${dashData.total_products} - Stock ${dashData.total_stock} - Sold ${dashData.total_sold} - Boisar Shop - Seller - Earn 90% - 10% Commission Platform MRR</div></div>
+  <div class="bg-green-900/20 border border-green-600 rounded-xl p-4 text-center"><div class="font-bold text-xs">Earning 90% Commission Paid 10% - Boisar Shop - Seller - Earn 90% - MRR</div><div class="text-sm mt-1">Earning 90% ₹${dashData.total_earning_90_percent} - Commission Paid 10% ₹${dashData.total_commission_paid_10_percent} - Boisar Shop - Seller - Earn 90% - 10% Commission Platform - E-Commerce - 0 to 1Cr - MRR</div></div>
+  <div class="bg-yellow-900/20 border border-yellow-600 rounded-xl p-4 text-center"><div class="font-bold text-xs">Message - Boisar Shop - Seller Dashboard - Earn 90% - 10% Commission Platform</div><div class="text-xs mt-1">${dashData.message.substring(0,150)}... - Boisar Shop - Seller Dashboard - Earn 90% - 10% Commission Platform MRR - Boisar Shop - E-Commerce - 0 to 1Cr - Full Stack Skill - Seller Analytics</div></div>
+ `;
+ document.getElementById('myProducts').innerHTML = `<h3 class="font-bold">📦 My Products - ${dashData.total_products} - Stock ${dashData.total_stock} - Sold ${dashData.total_sold} - Boisar Shop - Seller - Earn 90%</h3><div class="mt-3 space-y-1 text-xs max-h-[300px] overflow-y-auto">${dashData.products.map(p=>`<div class="bg-black p-2 rounded flex justify-between"><span>${p.name.substring(0,30)}... - ₹${p.price} - Stock ${p.stock} - Sold ${p.sold} - Rating ${p.rating}★ - Boisar Shop - Product - Seller - Earn 90%</span><span class="bg-green-900 px-1 rounded">₹${p.price} - Stock ${p.stock} - Sold ${p.sold} - Boisar Shop</span></div>`).join('') || '<div class="text-zinc-500">No products - Create product - POST /api/products/create/ {"name": "DSA Book 500Q - Boisar", "category": "books", "price": 1000, "stock": 100} - Boisar Shop - Seller - Earn 90% - 10% Commission Platform</div>'}</div>`;
+
+ const ordersRes = await fetch('/api/orders/seller-orders/'); const ordersData = await ordersRes.json();
+ document.getElementById('sellerOrders').innerHTML = `<h3 class="font-bold">📦 Seller Orders ${ordersData.total_items} - Earning 90% ₹${ordersData.total_earning_90_percent} - Commission 10% ₹${ordersData.total_commission_10_percent} - Boisar Shop - Seller - Earn 90% - 10% Commission Platform MRR</h3><div class="mt-3 space-y-1 text-xs max-h-[300px] overflow-y-auto">${ordersData.items.slice(0,10).map(i=>`<div class="bg-black p-2 rounded"><div class="flex justify-between"><span class="font-bold">Order ${i.order_number} - Product ${i.product} - Qty ${i.quantity} - Price ₹${i.price} - Total ₹${i.total_price} - Earning 90% ₹${i.earning_90} - Commission 10% ₹${i.commission_10} - Status ${i.status} - Buyer ${i.buyer} - ${i.created_at.substring(0,10)}</span><span class="bg-green-900 px-1 rounded">90% ₹${i.earning_90} - Boisar Shop</span></div></div>`).join('') || '<div class="text-zinc-500">No seller orders yet - Sell products - Boisar Shop - Seller - Earn 90% - 10% Commission Platform - E-Commerce - 0 to 1Cr - Full Stack Skill - Seller Analytics</div>'}</div>`;
+
+ const analyticsRes = await fetch('/api/analytics/sellers/'); const analyticsData = await analyticsRes.json();
+ const myAnalytics = analyticsData.sellers.find(s=> s.username === dashData.seller) || analyticsData.top_by_revenue[0];
+ document.getElementById('sellerAnalytics').innerHTML = `<h3 class="font-bold">📊 Seller Analytics - ${myAnalytics?.username || dashData.seller} - Products ${myAnalytics?.total_products || dashData.total_products} - Orders ${myAnalytics?.total_orders || 0} - Revenue ₹${myAnalytics?.total_revenue || 0} - Earning 90% ₹${myAnalytics?.total_earning_90_percent || dashData.total_earning_90_percent} - Commission Paid 10% ₹${myAnalytics?.total_commission_paid_10_percent || dashData.total_commission_paid_10_percent} - Rating ${myAnalytics?.avg_rating || 0}★ - Reviews ${myAnalytics?.total_reviews || 0} - Boisar Shop - Seller Analytics - Earn 90% - 0 to 1Cr - MRR</h3><div class="mt-3 text-xs">${analyticsData.message.substring(0,300)}... - Boisar Shop - Seller Analytics - Earn 90% - 10% Commission Platform MRR - Full Stack Skill - Chat 3/20 - Admin Panel Full + Analytics MRR + Seller Analytics + Deployment GKE Monitoring - 15% Done</div>`;
+}
+loadSeller();
+</script>
+</body>
+</html>

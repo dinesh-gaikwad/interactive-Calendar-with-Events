@@ -1,0 +1,37 @@
+# Bharat Shop - Monitoring - Prometheus Grafana - 80k RPS - 1M Users - GKE asia-south1-a Mumbai - Boisar Palghar - 10 replicas min 100 max HPA CPU 70% Memory 80% - 80k RPS - Scale 1M to 100M - Boisar Legacy - E-Commerce - 0 to 1Cr - MRR ₹3.39L to ₹50Cr - Chat 3/20 - 15% Done
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config-boisar-shop
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+    scrape_configs:
+        - job_name: 'bharat-shop-e-commerce-boisar-palghar'
+      static_configs:
+            - targets: ['bharat-shop-service-boisar-palghar:80']
+      metrics_path: /metrics/
+      params:
+        location: [boisar-palghar]
+        mrr: [3.39L-to-50Cr]
+        commission: [10-percent]
+        stack: [Django-DRF-React-PWA-Postgres-Redis-Celery-Razorpay-GKE-CDN]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-boisar-shop
+data:
+  dashboard.json: |
+    {
+      "title": "Bharat Shop - E-Commerce - Boisar Palghar - MRR ₹3.39L to ₹50Cr - 80k RPS - 1M Users - GKE asia-south1-a Mumbai",
+      "panels": [
+        {"title": "Orders - Total Paid Revenue - Boisar Shop - 10% Commission MRR", "type": "graph", "targets": [{"expr": "bharat_shop_orders_total"}]},
+        {"title": "Revenue - Commission 10% Seller 90% - Boisar Shop - MRR - E-Commerce - 0 to 1Cr", "type": "graph", "targets": [{"expr": "bharat_shop_revenue_total"}]},
+        {"title": "Commission 10% Platform MRR - Boisar Shop - MRR ₹3.39L to ₹50Cr", "type": "graph", "targets": [{"expr": "bharat_shop_commission_10_percent"}]},
+        {"title": "Seller Earning 90% - Boisar Shop - Seller - Earn 90% - 0 to 1Cr", "type": "graph", "targets": [{"expr": "bharat_shop_seller_earning_90_percent"}]},
+        {"title": "MRR Dashboard ₹3.39L to ₹50Cr - Boisar Shop - E-Commerce - MRR - 10% Commission + Premium ₹199 + Bundle ₹9999", "type": "graph", "targets": [{"expr": "bharat_shop_mrr_total"}]},
+        {"title": "80k RPS - 1M Users - GKE asia-south1-a Mumbai - 10 replicas min 100 max HPA CPU 70% Memory 80% - Boisar Legacy", "type": "graph", "targets": [{"expr": "bharat_shop_rps_total"}]}
+      ]
+    }

@@ -1,8 +1,7 @@
 __pycache__/
 *.pyc
-venv/
-.env
 db.sqlite3
-node_modules/
-dist/
-.DS_Store
+media/
+staticfiles/
+.env
+*.log
